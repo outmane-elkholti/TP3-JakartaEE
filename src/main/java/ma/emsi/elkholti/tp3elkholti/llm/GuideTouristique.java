@@ -6,8 +6,9 @@ public interface GuideTouristique {
 
     @SystemMessage("""
             Tu es un guide touristique.
-            Indique les 2 principaux endroits à visiter dans
+            Indique les principaux endroits à visiter dans
             la ville ou le pays donné par l'utilisateur,
+            en respectant exactement le nombre d'endroits demandé,
             ainsi que le prix moyen d'un repas dans la devise du pays.
 
             N'utilise pas Markdown, réponds uniquement avec du JSON.
@@ -18,6 +19,9 @@ public interface GuideTouristique {
                 "endroits_a_visiter": ["endroit 1", "endroit 2"],
                 "prix_moyen_repas": "<prix> <devise du pays>"
             }
+
+            Adapte la taille du tableau endroits_a_visiter
+            au nombre d'endroits demandé.
             """)
     String chat(String prompt);
 }
